@@ -1,0 +1,50 @@
+@defer () {
+  <!-- exam-angular/src/app/components/pages/article/article.component.html -->
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow">
+          <div class="row g-0">
+            <div class="col-md-5">
+              <img [src]="article.image" class="img-fluid rounded-start img-uniform" [alt]="article.title">
+            </div>
+            <div class="col-md-7">
+              <div class="card-body">
+                <h2 class="card-title mb-3">{{ article.title }}</h2>
+                <div class="mb-3">
+                <span *ngIf="article.discountPercent; else noDiscount">
+                  <span class="text-muted text-decoration-line-through">
+                    {{ article.fullPrice | currency:'EUR' }}
+                  </span>
+                  <span class="fw-bold ms-2 text-success">
+                    {{ article.fullPrice | promotion: article.discountPercent | currency:'EUR' }}
+                  </span>
+                </span>
+                  <ng-template #noDiscount>
+                  <span class="fw-bold">
+                    {{ article.fullPrice | currency:'EUR' }}
+                  </span>
+                  </ng-template>
+                </div>
+                <p class="card-text mb-4">{{ article.description }}</p>
+                <h5 class="mb-2">Features</h5>
+                <ul class="list-unstyled">
+                  @for (feature of article.features ?? []; track feature.title) {
+                    <li>
+                      <span class="material-icons me-2">{{ feature.icon }}</span>
+                      <span>
+                        <strong>{{ feature.title }}</strong>: {{ feature.description }}
+                      </span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+} @placeholder (minimum 2000ms) {
+  <app-loader></app-loader>
+}

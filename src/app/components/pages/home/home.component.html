@@ -1,0 +1,27 @@
+<div class="container py-5">
+  <form class="row g-3 needs-validation" [formGroup]="searchForm" (ngSubmit)="onSubmit()">
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <label for="searchInput" class="form-label">Recherche Article</label>
+        <input type="text" class="form-control" id="searchInput" formControlName="title" placeholder="Search par titre">
+      </div>
+      <div class="col-md-6 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Recherche</button>
+      </div>
+      <div class="col-md-6 d-flex align-items-end">
+        <button (click)="resetForm()" class="btn btn-primary">Réinitialiser</button>
+      </div>
+    </div>
+  </form>
+  <div class="row mt-5">
+      @for (article of articlesFilter; track article.id) {
+        @defer () {
+          <div class="col-md-4 mb-4">
+            <app-card [article]="article"></app-card>
+          </div>
+        } @placeholder (minimum 2000ms) {
+          <app-loader></app-loader>
+        }
+      }
+  </div>
+</div>

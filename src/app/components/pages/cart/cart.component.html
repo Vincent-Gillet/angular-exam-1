@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  @if(totalPrice === 0) {
+    <div class="text-center my-5">
+      <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" alt="Panier vide" width="100" class="mb-3 opacity-50">
+      <h4 class="mb-2">Votre panier est vide</h4>
+      <p>Ajoutez des articles pour commencer vos achats.</p>
+      <a href="/" class="btn btn-primary mt-3">Retour à l'accueil</a>
+    </div>
+  }
+  @defer () {
+    <div class="row">
+      @for(article of cart; track article.article.id) {
+        <div class="col-md-4 mb-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ article.article.title }}</h5>
+              <p>{{ article.article.fullPrice*article.count | promotion: article.article.discountPercent | currency:'EUR':'symbol':'1.0-2' }}</p>
+              <button class="btn btn-danger mt-2" (click)="removeCartItem(article.article.id)">Supprimer</button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    @if(totalPrice > 0) {
+      <h3>{{ totalPrice | currency:"EUR" }}</h3>
+      <button class="btn btn-warning mt-4" (click)="removeCart()">Supprimer Panier</button>
+    }
+  } @placeholder (minimum 2000ms) {
+    <app-loader></app-loader>
+  }
+
+
+</div>

@@ -1,0 +1,36 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=facearea&w=400&h=200" alt="Logo VentilAir" class="mb-4 rounded-circle shadow" width="120" height="120">
+      <h1 class="mb-3">VentilAir</h1>
+      <p class="lead mb-4">
+        Chez VentilAir, nous proposons des ventilateurs et climatiseurs de haute qualité pour garder vos espaces frais et confortables. Notre mission est d'offrir un contrôle du climat innovant avec un service client exceptionnel.
+      </p>
+      <a href="/" class="btn btn-primary mb-4">Voir nos articles</a>
+      <hr>
+      <h3 class="mb-3">Nos valeurs</h3>
+      <ul class="list-unstyled">
+        <li class="mb-2"><span class="fw-bold">Fiabilité&nbsp;:</span> Des produits sur lesquels vous pouvez compter pour un confort durable.</li>
+        <li class="mb-2"><span class="fw-bold">Innovation&nbsp;:</span> Technologie de pointe pour un refroidissement efficace.</li>
+        <li class="mb-2"><span class="fw-bold">Service client&nbsp;:</span> Un accompagnement dédié pour chaque client.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row mt-5">
+    <div class="col-md-12">
+      <h2 class="text-center mb-4">Nos produits</h2>
+      <div class="row">
+        @defer () {
+          @for (article of articles; track article.id) {
+            <div class="col-md-4 mb-4">
+              <app-card [article]="article"></app-card>
+            </div>
+          }
+        } @placeholder (minimum 2000ms) {
+          <app-loader></app-loader>
+        }
+
+      </div>
+    </div>
+  </div>
+</div>

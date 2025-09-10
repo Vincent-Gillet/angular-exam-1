@@ -1,0 +1,25 @@
+<a class="card h-100">
+  <app-image [article]="article"></app-image>
+  <div class="card-body">
+    <h5 class="card-title">{{ article.title }}</h5>
+    <p class="card-text">{{ article.description }}</p>
+    <p class="mb-1">
+      @if (article.discountPercent == 0) {
+        <span class="fw-bold ms-2">
+          {{ article.fullPrice | currency:'EUR' }}
+        </span>
+      } @else {
+        <span class="text-muted text-decoration-line-through">
+          {{ article.fullPrice | currency:'EUR' }}
+        </span>
+      <span class="fw-bold ms-2">
+          {{ article.fullPrice | promotion: article.discountPercent | currency:'EUR' }}
+        </span>
+      }
+    </p>
+  </div>
+  <button class="btn" [routerLink]="['/article', article.id]">Plus</button>
+  <button class="btn" (click)="addCart()">Acheter</button>
+</a>
+
+
